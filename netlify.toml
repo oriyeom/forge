@@ -1,0 +1,6 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
+# FORGE is a plain static site: no framework, no dependencies, no build step.
+# The files in public/ are served exactly as they are in the repository.
+[build]
+  publish = "public"
