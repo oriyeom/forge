@@ -1,0 +1,24 @@
+/* Library, nutrition and food log. */
+.hidden-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.btn.gap { margin-bottom: 16px; }
+.bullets { padding-left: 20px; display: grid; gap: 8px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips .btn { width: auto; min-height: 44px; font-size: 15px; }
+
+.search input { width: 100%; min-height: 52px; }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
+.filters .choice span { min-height: 44px; padding: 6px 14px; border-radius: 22px; font-size: 15px; }
+.library { list-style: none; margin: 8px 0 0; padding: 0; }
+.library li + li { border-top: 1px solid var(--line); }
+.library .list-btn { min-height: 84px; }
+.library .list-btn > span:not(.thumb) { flex: 1; }
+.thumb { flex: none; width: 76px; border-radius: 14px; background: var(--card); overflow: hidden; }
+.thumb .figure { height: 68px; }
+
+.food { list-style: none; padding: 0; margin: 0; }
+.food li { display: flex; justify-content: space-between; align-items: center; min-height: 52px; gap: 12px; }
+.food span { display: grid; }
+.food-form { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: end; }
+.food-form label { display: grid; gap: 4px; font-size: 14px; color: var(--muted); }
+.food-form label:first-child, .food-form button { grid-column: 1 / -1; }
+.food-form input { width: 100%; min-height: 48px; color: var(--text); }

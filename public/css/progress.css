@@ -1,0 +1,48 @@
+.note { color: var(--warn); }
+.cue { padding: 10px 14px; border-radius: 12px; background: var(--tint); font-size: 15px; }
+.stats.three-up { grid-template-columns: repeat(3, 1fr); }
+.stats.three-up b { font-size: 24px; }
+.weeks { display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; }
+.weeks i { height: 10px; border-radius: 4px; background: var(--raised); }
+.weeks .done { background: var(--mark); }
+.weeks .now { box-shadow: inset 0 0 0 2px var(--accent); }
+
+.scale { margin: 0; }
+.scale legend { margin-bottom: 6px; }
+.scale .choice span { min-height: 48px; padding: 8px 4px; place-items: center; text-align: center; }
+.verdict-area { display: flex; flex-direction: column; flex: 1; gap: 14px; }
+.verdict { margin: 0; gap: 6px; }
+.verdict.full { background: var(--tint); }
+.verdict.light, .verdict.rest { box-shadow: inset 0 0 0 1px var(--warn); }
+.verdict.stop { box-shadow: inset 0 0 0 1px var(--danger); }
+
+.chart { margin: 0; display: grid; gap: 10px; }
+.chart figcaption { display: grid; }
+.chart output { color: var(--muted); }
+.plot { display: grid; grid-template-columns: auto 1fr; gap: 10px; height: 140px; }
+.y-axis { display: flex; flex-direction: column; justify-content: space-between; margin: -8px 0; font-size: 12px; color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; }
+.plot-area { position: relative; display: flex; border-bottom: 1px solid var(--line); background: linear-gradient(var(--line), var(--line)) 0 0 / 100% 1px no-repeat, linear-gradient(var(--line), var(--line)) 0 50% / 100% 1px no-repeat; }
+.plot-area button { position: relative; flex: 1; min-width: 0; padding: 0; border: 0; background: none; cursor: pointer; }
+.columns button i { position: absolute; bottom: 0; left: 50%; width: min(24px, 70%); height: var(--v); transform: translateX(-50%); border-radius: 4px 4px 0 0; background: var(--mark); opacity: .65; }
+.line button i { position: absolute; bottom: var(--v); left: 50%; width: 9px; height: 9px; transform: translate(-50%, 50%); border-radius: 50%; background: var(--mark); box-shadow: 0 0 0 2px var(--card); }
+.chart .on i { opacity: 1; }
+.line .on i { width: 13px; height: 13px; }
+.plot-area svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.plot-area polyline { fill: none; stroke: var(--mark); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.x-axis { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); padding-left: 28px; }
+
+.calendar { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; }
+.calendar small { color: var(--muted); }
+.calendar span, .calendar button { min-height: 40px; display: grid; place-items: center; border-radius: 12px; color: var(--muted); }
+.calendar button { border: 0; background: var(--green); color: var(--on-green); font-weight: 750; cursor: pointer; }
+.calendar .today { box-shadow: inset 0 0 0 1px var(--muted); color: var(--text); }
+.icon-btn:disabled { opacity: .3; }
+
+.log-set { min-height: 44px; padding: 4px 12px; margin-top: 4px; border: 0; border-radius: 10px; background: var(--raised); text-align: left; cursor: pointer; }
+
+/* Short phones: show only the technique name. The full cue is under "How to". */
+@media (max-height: 720px) {
+  .live:has(.cue) > .figure { height: 64px; }
+  .live .cue { padding: 3px 14px; }
+  .live .cue span { display: none; }
+}

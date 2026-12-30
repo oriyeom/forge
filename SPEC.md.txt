@@ -1,0 +1,640 @@
+# Build rules
+
+- Build in stages. Only build the stage I ask for, then stop and check with me.
+- Stage 1: onboarding, 3-day program, pre-workout checklist, warm-up,
+  active workout, rest timer, cooldown, completion summary, saved progress.
+- Stage 2: progressive overload, readiness check, 8-week phases, history,
+  charts, personal records.
+- Stage 3: exercise library, nutrition, achievements, reminders,
+  backup/export, light theme, installable and offline support.
+- Plain HTML, CSS and JavaScript, split into several small files.
+- Never use arrow functions. Use regular functions.
+- Save data in the browser (IndexedDB). No server or login.
+- At the end of each stage, update PROGRESS.md with what's done,
+  what's left and any known bugs.
+- Will be hosted on Netlify as a static site. Put the app in a /public folder
+  with index.html at its root, and keep SPEC.md and PROGRESS.md outside it.
+- Use relative file paths and no build step.
+- Reminders: export workout days as a calendar (.ics) file. No push server.
+- Move backup/export into stage 1, so data is safe from the start.
+
+
+# Build a Complete Mobile Fitness App – FORGE
+
+Create a polished, fully functional, mobile-first home workout application called **FORGE**.
+
+**Tagline:** Your Home. Your Strength.
+
+The application should function as a personal fitness coach, workout planner, exercise guide, and progress tracker.
+
+The primary goal is to help a beginner build muscle, improve strength, develop a better physique, and establish a consistent workout habit using minimal equipment at home.
+
+This must be a working application, not just a UI prototype or static dashboard.
+
+---
+
+# 1. USER PROFILE AND EQUIPMENT
+
+Design the workout program around the following equipment limitations:
+
+- Two adjustable dumbbells.
+- Maximum weight of each dumbbell: 10 kg.
+- Maximum combined weight: 20 kg.
+- No gym machines.
+- No specialized gym equipment.
+- Limited home workout space.
+- Bodyweight exercises are allowed.
+
+The intended user is a beginner who wants to build muscle and strength through consistent home workouts.
+
+### Initial User Assessment
+
+Before generating the workout program, create an onboarding process that collects:
+
+- Age.
+- Height (optional).
+- Current body weight (optional).
+- Primary fitness goal.
+- Fitness experience.
+- Preferred workout days.
+- Available workout duration.
+- Physical limitations or injuries.
+
+Fitness goals should include:
+- Build muscle.
+- Lose body fat.
+- Improve overall strength.
+- Improve general fitness.
+- Build a better physique.
+
+Use the collected information to establish an appropriate starting program.
+
+Allow users to modify their profile and preferences later.
+
+# 2. WEEKLY WORKOUT PROGRAM
+
+Create a structured 3-day-per-week beginner workout program.
+
+Use the following default split:
+
+### Monday – Upper Body
+Target muscles:
+- Chest
+- Back
+- Shoulders
+- Biceps
+- Triceps
+
+### Wednesday – Lower Body and Core
+Target muscles:
+- Quadriceps
+- Hamstrings
+- Glutes
+- Calves
+- Abdominals
+- Obliques
+
+### Friday – Full Body
+Focus:
+- Compound movements.
+- Overall strength.
+- Muscle development.
+- Core stability.
+
+Allow users to change their workout days.
+
+### Exercise Programming
+
+For every exercise, provide:
+
+- Exercise name.
+- Target muscle groups.
+- Recommended starting dumbbell weight.
+- Number of sets.
+- Recommended repetitions.
+- Rest duration.
+- Exercise difficulty.
+- Step-by-step execution instructions.
+- Correct breathing technique.
+- Common mistakes.
+- Easier exercise alternatives.
+- More challenging variations.
+
+Use realistic beginner training volumes.
+
+Avoid unnecessary exercises and excessive training volume.
+
+Ensure all major muscle groups receive balanced attention throughout the week.
+
+Prioritize exercises that can be performed safely with two adjustable dumbbells and limited space.
+
+Examples of suitable exercises include:
+
+- Dumbbell Floor Press.
+- Dumbbell Bent-Over Row.
+- Dumbbell Shoulder Press.
+- Dumbbell Bicep Curl.
+- Dumbbell Overhead Triceps Extension.
+- Goblet Squat.
+- Dumbbell Romanian Deadlift.
+- Dumbbell Reverse Lunge.
+- Dumbbell Calf Raise.
+- Plank.
+- Dead Bug.
+
+These are examples, not a mandatory fixed exercise list. Select appropriate movements based on the user's fitness level.
+
+# 3. PRE-WORKOUT AND WARM-UP ROUTINE
+
+Create a dedicated pre-workout section before every workout.
+
+The warm-up should last approximately 5–10 minutes.
+
+Include general warm-up exercises such as:
+
+1. Marching in Place.
+2. Arm Circles.
+3. Shoulder Rotations.
+4. Torso Rotations.
+5. Hip Circles.
+6. Bodyweight Squats.
+7. Hip Hinges.
+8. Dynamic Leg Movements.
+
+Customize the warm-up depending on the scheduled workout.
+
+For example:
+- Upper body day: prioritize shoulder mobility, arm movement, and upper-body activation.
+- Lower body day: prioritize hip mobility, leg movements, and glute activation.
+- Full body day: combine upper- and lower-body movements.
+
+### Warm-Up Interface
+
+Each warm-up exercise should have:
+
+- Exercise name.
+- Demonstration image or animation.
+- Duration.
+- Instructions.
+- Countdown timer.
+- Next exercise button.
+- Previous exercise button.
+- Skip option.
+
+### Pre-Workout Checklist
+
+Before starting, display a checklist:
+
+- Drink water.
+- Prepare the workout area.
+- Check dumbbell locking mechanisms.
+- Wear comfortable clothing.
+- Ensure sufficient space.
+- Check physical readiness.
+
+Include a short cooldown routine after the workout, featuring controlled breathing and gentle static stretches.
+
+# 4. INTERACTIVE WORKOUT MODE
+
+This is one of the most important parts of the application.
+
+Create a dedicated workout interface that guides users through their entire session.
+
+### Active Workout Screen
+
+Display:
+
+- Current exercise.
+- Exercise demonstration.
+- Target muscle groups.
+- Current set number.
+- Target repetitions.
+- Selected dumbbell weight.
+- Rest duration.
+- Workout progress bar.
+- Previous and next exercise controls.
+
+### Workout Controls
+
+Include:
+
+- Start Workout.
+- Pause Workout.
+- Resume Workout.
+- Complete Set.
+- Skip Exercise.
+- Previous Exercise.
+- End Workout.
+
+### Rest Timer
+
+Automatically start the rest countdown after completing a set.
+
+Include:
+- Large countdown display.
+- Add 15 seconds.
+- Subtract 15 seconds.
+- Skip Rest.
+- Next Exercise Preview.
+
+Provide optional audio and vibration notifications when rest time finishes.
+
+### Workout Data Entry
+
+Allow users to record:
+
+- Actual repetitions completed.
+- Weight used.
+- Completed sets.
+- Perceived exercise difficulty.
+
+Save completed sets automatically.
+
+If the application closes or refreshes, preserve completed workout data and allow the user to resume an interrupted workout.
+
+Make the interface easy to operate using one hand on a mobile device.
+
+# 5. INTELLIGENT PERSONAL FITNESS COACH
+
+The application should behave like an adaptive fitness coach.
+
+Do not simply display the same workout forever.
+
+### Progressive Overload
+
+Implement an intelligent progression system that considers:
+
+- Previous repetitions.
+- Previous dumbbell weights.
+- Completed sets.
+- Exercise difficulty.
+- Training consistency.
+- Recovery.
+
+Use the following progression methods:
+
+1. Increase repetitions gradually.
+2. Increase sets when appropriate.
+3. Increase dumbbell weight when possible.
+4. Introduce slower eccentric movements.
+5. Add pauses during exercises.
+6. Introduce unilateral movements.
+7. Progress to more challenging exercise variations.
+
+Since each dumbbell is limited to 10 kg, use tempo, pauses, unilateral exercises, and harder variations when increasing weight is no longer possible.
+
+### Performance-Based Recommendations
+
+Examples:
+
+- If the user completes all prescribed sets and reps comfortably, recommend a small progression next session.
+- If the user struggles to reach the minimum repetitions, recommend maintaining or reducing the weight.
+- If the user consistently completes exercises easily, suggest a more challenging variation.
+- If the user misses a workout, adjust the schedule without cramming missed sessions together.
+
+Use an RPE or Reps in Reserve system to measure perceived effort.
+
+Do not automatically increase weights or workout difficulty without considering performance.
+
+### 8-Week Training Program
+
+Organize the initial training program into four phases:
+
+| Phase | Weeks | Focus |
+|---|---|---|
+| Foundation | 1–2 | Learn proper form and establish baseline |
+| Adaptation | 3–4 | Build consistency and gradually increase workload |
+| Progressive Overload | 5–6 | Increase training difficulty |
+| Consolidation | 7–8 | Improve performance and evaluate results |
+
+At the end of eight weeks, generate a progress report and recommend the next training phase.
+
+# 6. EXERCISE LIBRARY AND DEMONSTRATIONS
+
+Create a searchable exercise library.
+
+Each exercise should include:
+
+- Exercise name.
+- Exercise category.
+- Target muscle groups.
+- Difficulty level.
+- Equipment requirements.
+- Recommended sets and repetitions.
+- Instructions.
+- Breathing guidance.
+- Common mistakes.
+- Alternative exercises.
+
+### Visual Demonstrations
+
+Use exercise demonstration images, illustrations, or looping animations.
+
+Show the starting position and movement execution clearly.
+
+Prioritize accurate demonstrations and proper exercise form.
+
+Do not use unrelated stock fitness images as substitutes for actual exercise demonstrations.
+
+Allow users to browse exercises by muscle group or category.
+
+# 7. DASHBOARD
+
+Create a clean and informative home dashboard.
+
+Display:
+
+### Today's Activity
+- Today's scheduled workout.
+- Start Workout button.
+- Estimated workout duration.
+- Number of exercises.
+
+### Weekly Overview
+- Monday, Wednesday, and Friday schedule.
+- Completed workout indicators.
+- Upcoming workouts.
+- Weekly completion percentage.
+
+### Fitness Statistics
+- Total workouts completed.
+- Current workout streak.
+- Total training time.
+- Recent personal records.
+- Last completed workout.
+
+Include a motivational message that changes based on workout progress.
+
+Avoid overwhelming the dashboard with unnecessary statistics.
+
+# 8. PROGRESS TRACKING
+
+Create a dedicated progress section.
+
+Track:
+
+### Workout History
+- Workout date.
+- Workout type.
+- Duration.
+- Completed exercises.
+- Completed sets.
+- Total repetitions.
+
+### Exercise Progress
+- Weight progression.
+- Repetition progression.
+- Best performance.
+- Personal records.
+
+### Overall Progress
+- Weekly workout consistency.
+- Monthly activity.
+- Workout streak.
+- Training volume over time.
+
+### Optional Body Tracking
+Allow users to record:
+
+- Body weight.
+- Waist measurement.
+- Chest measurement.
+- Arm measurement.
+- Thigh measurement.
+
+Allow users to view their progress through simple charts and historical records.
+
+Do not require body measurements to use the application.
+
+# 9. RECOVERY AND READINESS
+
+Before each workout, provide a short readiness assessment.
+
+Ask about:
+
+- Energy level.
+- Muscle soreness.
+- Sleep quality.
+- General physical readiness.
+
+Use these answers to recommend maintaining, reducing, or postponing workout intensity when appropriate.
+
+Include rest-day guidance.
+
+Provide clear warnings not to train through sharp pain, dizziness, or unusual symptoms.
+
+Never encourage users to push through potential injuries.
+
+# 10. NUTRITION COMPANION
+
+Include a basic nutrition and hydration section.
+
+This should complement the workout program without turning the application into a complicated calorie-counting app.
+
+Provide:
+
+- Daily protein guidance.
+- Hydration recommendations.
+- Pre-workout meal suggestions.
+- Post-workout meal suggestions.
+- Basic muscle-building nutrition guidance.
+- Recovery and sleep recommendations.
+
+Use affordable and accessible Philippine food options, such as:
+
+- Eggs.
+- Chicken.
+- Fish.
+- Rice.
+- Tofu.
+- Milk.
+- Monggo.
+- Bananas.
+
+Provide practical meal suggestions that are easy to prepare.
+
+Make calorie tracking optional.
+
+# 11. WORKOUT ACHIEVEMENTS
+
+Include a simple achievement system to encourage consistency.
+
+Examples:
+
+- First Workout Completed.
+- First Week Completed.
+- 5 Workouts Completed.
+- 10 Workouts Completed.
+- 4-Week Consistency.
+- 8-Week Program Completed.
+- New Personal Record.
+
+Display achievements on the user's profile.
+
+Avoid making achievements dependent on lifting heavy weights.
+
+Prioritize consistency and personal improvement.
+
+# 12. MOBILE APP DESIGN AND UI/UX
+
+Create a premium, modern fitness application.
+
+### Brand Identity
+
+Application name: FORGE.
+
+Tagline: YOUR HOME. YOUR STRENGTH.
+
+Design direction:
+- Modern minimalist fitness aesthetic.
+- Dark theme by default.
+- Black and dark charcoal backgrounds.
+- White primary text.
+- Neon green accent color.
+- Rounded cards.
+- Clean typography.
+- Subtle shadows.
+- Smooth transitions.
+- Minimal visual clutter.
+
+Use green for:
+- Primary action buttons.
+- Completed workout indicators.
+- Active navigation.
+- Progress indicators.
+- Positive achievements.
+
+### Navigation
+
+Use a bottom navigation bar containing:
+
+1. Home.
+2. Workout.
+3. Progress.
+4. Profile.
+
+### Main Screens
+
+Build the following screens:
+
+1. Welcome and onboarding.
+2. User profile setup.
+3. Home dashboard.
+4. Weekly workout schedule.
+5. Workout details.
+6. Pre-workout checklist.
+7. Warm-up routine.
+8. Active workout.
+9. Rest timer.
+10. Workout completion summary.
+11. Exercise library.
+12. Progress dashboard.
+13. Recovery assessment.
+14. Nutrition companion.
+15. User profile and settings.
+
+Make sure the design is responsive and optimized primarily for mobile devices.
+
+# 13. TECHNICAL REQUIREMENTS
+
+Build a fully functional application.
+
+Do not create buttons or interface elements that are purely decorative.
+
+### Functionality
+- Functional navigation.
+- Working countdown timers.
+- Working workout controls.
+- Functional exercise replacement.
+- Editable workout records.
+- Persistent user settings.
+- Persistent workout history.
+- Automatic saving of completed sets.
+- Accurate progress calculations.
+- Interactive charts.
+- Working weekly calendar.
+
+### Data Persistence
+Use an appropriate database or persistent storage solution.
+
+Store:
+- User profile.
+- Workout schedules.
+- Exercise information.
+- Workout history.
+- Completed sets.
+- Exercise weights.
+- Repetitions.
+- Progress records.
+- Personal records.
+- User preferences.
+
+Make sure records remain available after refreshing or reopening the application.
+
+### Mobile Optimization
+- Responsive layouts.
+- Touch-friendly buttons.
+- Mobile-first navigation.
+- Offline access to saved workout routines.
+- Accurate timers when switching screens.
+- Screen-awake support during workouts where available.
+
+### Additional Features
+- Installable Progressive Web App (PWA), if supported.
+- Workout reminders.
+- Data export and backup.
+- Optional audio notifications.
+- Optional vibration feedback.
+- Light and dark theme settings.
+
+# 14. DEVELOPMENT AND QUALITY REQUIREMENTS
+
+Before considering the application complete:
+
+1. Ensure every screen is functional.
+2. Test the entire workout flow from warm-up to completion.
+3. Test rest timers and countdown behavior.
+4. Test saving and restoring workout records.
+5. Test exercise replacement.
+6. Test progress calculations.
+7. Test mobile responsiveness.
+8. Ensure there are no broken navigation links.
+9. Ensure the initial workout program contains realistic beginner exercises.
+10. Ensure all exercise recommendations respect the equipment limitations.
+
+Do not sacrifice functionality for visual appearance.
+
+Do not add unnecessary complexity or features that make the application difficult to use.
+
+Use reusable components and maintainable code.
+
+If a feature requires an external API or service, identify that dependency and provide a working alternative where possible.
+
+---
+
+# FINAL OBJECTIVE
+
+Build FORGE as a personal home fitness companion that guides the user through a structured eight-week beginner workout program.
+
+The experience should feel like having a personal fitness coach at home.
+
+The user should be able to:
+
+1. Open the application and see today's workout.
+2. Follow a guided pre-workout warm-up.
+3. Complete each exercise with proper demonstrations and instructions.
+4. Track sets, repetitions, and dumbbell weights.
+5. Follow an intelligent progressive overload program.
+6. Monitor recovery and consistency.
+7. Review fitness improvements over time.
+
+**The most important priorities are:**
+
+1. Scientifically sensible and balanced beginner workout programming.
+2. Accurate exercise demonstrations and instructions.
+3. A smooth, distraction-free workout experience.
+4. Reliable workout tracking and data persistence.
+5. Intelligent progressive overload.
+6. Beautiful, premium mobile UI.
+
+Build the complete working application, not just a demonstration of what it could look like.
